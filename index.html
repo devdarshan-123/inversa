@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inversa Technosoft</title>
+    <script>
+      window.__tailwindLoaded = false;
+      window.tailwind = window.tailwind || {};
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ["FogtwoNo5", "Cormorant Garamond", "Bodoni 72", "Didot", "Times New Roman", "serif"],
+              body: ["Manrope", "Inter", "Arial", "sans-serif"]
+            }
+          }
+        }
+      };
+    </script>
+    <script defer src="https://cdn.tailwindcss.com" onload="window.__tailwindLoaded = true"></script>
+    <script>
+      // Scale the fixed 1920x950 #stage artboard so the whole hero always
+      // fits the viewport (no scroll, nothing clipped). Disabled on mobile,
+      // where #stage becomes a normal flowing column.
+      window.__fitStage = function () {
+        var s = document.getElementById("stage");
+        if (!s) return;
+        if (window.innerWidth <= 900) {
+          s.style.transform = "";
+          return;
+        }
+        var k = Math.min(window.innerWidth / 1920, window.innerHeight / 912);
+        s.style.transform = "translate(-50%, -50%) scale(" + k + ")";
+      };
+      window.addEventListener("resize", window.__fitStage);
+      window.addEventListener("load", window.__fitStage);
+      document.addEventListener("DOMContentLoaded", window.__fitStage);
+      // Poll briefly so we re-fit whenever React swaps in its own #stage
+      // (its commit is async and can land after the events above).
+      (function () {
+        var n = 0;
+        var iv = setInterval(function () {
+          window.__fitStage();
+          if (++n > 15) clearInterval(iv);
+        }, 150);
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Self-hosted display face from the Figma design (OFL licensed). */
+      @font-face {
+        font-family: "FogtwoNo5";
+        src: url("./public/fonts/FogtwoNo5.otf") format("opentype"),
+          url("./public/fonts/FogtwoNo5.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #f8f8f8;
+        color: #050505;
+        font-family: Manrope, Inter, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Font utilities defined in plain CSS so they never depend on the
+         Tailwind Play CDN config being applied. */
+      .font-display {
+        font-family: "FogtwoNo5", "Cormorant Garamond", "Bodoni 72", Didot, "Times New Roman", serif !important;
+      }
+
+      .font-body {
+        font-family: Manrope, Inter, Arial, sans-serif !important;
+      }
+
+      body {
+        min-height: 100vh;
+      }
+
+      .fallback-page {
+        position: fixed;
+        inset: 0;
+        isolation: isolate;
+        overflow: hidden;
+        background: #f8f8f8;
+      }
+
+      /* Fixed artboard, scaled to fit the viewport by __fitStage(). */
+      #stage {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 1920px;
+        height: 912px;
+        transform-origin: center center;
+        transform: translate(-50%, -50%);
+      }
+
+      @media (max-width: 900px) {
+        .fallback-page {
+          position: static;
+          overflow: visible;
+        }
+
+        #stage {
+          position: static;
+          left: auto;
+          top: auto;
+          width: 100%;
+          height: auto;
+          min-height: 100dvh;
+          transform: none !important;
+          padding: 24px 34px 80px;
+          box-sizing: border-box;
+        }
+      }
+
+      .fallback-header {
+        position: absolute;
+        left: 60px;
+        top: 40px;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        width: 346px;
+        padding: 11px 13px;
+        box-sizing: border-box;
+        border-radius: 11px;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      }
+
+      .fallback-header > a:first-child {
+        margin-right: auto;
+      }
+
+      .fallback-logo {
+        display: block;
+        width: 150px;
+        height: auto;
+      }
+
+      .fallback-divider {
+        width: 1px;
+        height: 40px;
+        margin: 0 18px;
+        background: #e5e5e5;
+      }
+
+      .fallback-menu {
+        display: flex;
+        height: 100%;
+        align-items: center;
+        gap: 10px;
+        border: 0;
+        background: transparent;
+        padding: 0;
+        color: #000;
+        cursor: pointer;
+      }
+
+      .fallback-menu img {
+        width: 22px;
+        height: 22px;
+        object-fit: contain;
+      }
+
+      .fallback-menu span {
+        font-family: "FogtwoNo5", "Cormorant Garamond", "Bodoni 72", Didot, "Times New Roman", serif;
+        font-size: 30px;
+        font-weight: 400;
+        line-height: 1;
+      }
+
+      .fallback-copy {
+        position: absolute;
+        left: 60px;
+        top: 323px;
+        width: 705px;
+      }
+
+      .fallback-title {
+        margin: 0;
+        color: #000;
+        font-family: "FogtwoNo5", "Cormorant Garamond", "Bodoni 72", Didot, "Times New Roman", serif;
+        font-size: 79px;
+        font-weight: 400;
+        letter-spacing: -0.005em;
+        line-height: 0.95;
+      }
+
+      .fallback-body {
+        margin: 13px 0 0;
+        width: 700px;
+        color: #4d4d4d;
+        font-family: Manrope, Inter, Arial, sans-serif;
+        font-size: 18px;
+        font-weight: 400;
+        letter-spacing: 0;
+        line-height: 33px;
+      }
+
+      .fallback-actions {
+        margin-top: 34px;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .fallback-action-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 10px 27px;
+        color: #000;
+        font-size: 15px;
+        line-height: 1;
+        text-decoration: none;
+        white-space: nowrap;
+        border: 0.6px solid transparent;
+        background: linear-gradient(#f8f8f8, #f8f8f8) padding-box,
+          linear-gradient(90deg, #000000 0%, #e5e5e5 100%) border-box;
+      }
+
+      .fallback-action-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #000;
+        font-family: Manrope, Inter, Arial, sans-serif;
+        font-size: 14px;
+        line-height: normal;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .fallback-art {
+        pointer-events: none;
+        position: absolute;
+        right: 48px;
+        top: 95px;
+        z-index: 10;
+        width: 610px;
+        user-select: none;
+      }
+
+      .fallback-art img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      @media (max-width: 900px) {
+        .fallback-header,
+        .fallback-copy {
+          position: relative;
+          left: auto;
+          top: auto;
+        }
+
+        .fallback-copy {
+          width: 100%;
+          margin-top: 150px;
+        }
+
+        .fallback-title {
+          font-size: clamp(52px, 10vw, 79px);
+        }
+
+        .fallback-body {
+          width: 100%;
+        }
+
+        .fallback-art {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <main class="fallback-page">
+        <div id="stage">
+          <header class="fallback-header">
+            <a href="#" aria-label="Inversa Technosoft" style="display:flex;align-items:center;height:100%">
+              <img src="./public/assets/Layer_1 (5).png" alt="Inversa Technosoft" class="fallback-logo" />
+            </a>
+            <span class="fallback-divider" aria-hidden="true"></span>
+            <button class="fallback-menu" type="button" aria-label="Open menu">
+              <img src="./public/assets/image 4.png" alt="" />
+              <span>Menu</span>
+            </button>
+          </header>
+
+          <div class="fallback-copy">
+            <h1 class="fallback-title">Engineering for<br />systems that cannot<br />afford to fail</h1>
+
+            <p class="fallback-body">That standard only comes from ownership. Inversa is a product company that builds for you &#8212; embedded, software, and AI, with no fixed stack and no hand-off mentality. Our team sits inside yours, thinks about the product, and ships what it actually demands.</p>
+
+            <div class="fallback-actions" aria-label="Primary actions">
+              <a href="#" class="fallback-action-primary">
+                <span>Start a Project</span>
+                <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1.5 6.5H12.5M8 2.2 12.5 6.5 8 10.8" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+              <a href="#" class="fallback-action-secondary">
+                <span>See the work</span>
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3.1 9.9 9.9 3.1M9.9 3.1H4.8M9.9 3.1V8.2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="fallback-art" aria-hidden="true">
+            <img src="./public/assets/Group 33 (1).png" alt="" />
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script defer src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script defer src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script defer src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+    <script type="text/babel" data-presets="react" src="./src/components/ArrowIcon.jsx"></script>
+    <script type="text/babel" data-presets="react" src="./src/components/Header.jsx"></script>
+    <script type="text/babel" data-presets="react" src="./src/components/Actions.jsx"></script>
+    <script type="text/babel" data-presets="react" src="./src/App.jsx"></script>
+    <script type="text/babel" data-presets="react" src="./src/main.jsx"></script>
+  </body>
+</html>

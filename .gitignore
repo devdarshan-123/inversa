@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Local tooling / scratch (not part of the site)
+.agents/
+.claude/
+.codex/
+tmp-screens/
+skills-lock.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
