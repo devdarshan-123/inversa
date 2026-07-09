@@ -52,6 +52,7 @@ window.App = function App() {
   const titleLines = ["Engineering for", "systems that cannot", "afford to fail"];
 
   return (
+    <React.Fragment>
     <main className="fallback-page bg-[#f8f8f8] text-[#050505]">
       <div id="stage">
         <window.Header />
@@ -92,5 +93,10 @@ window.App = function App() {
         <window.ArtConstellation />
       </div>
     </main>
+
+    <window.StatsSection />
+    <window.HowWeWork />
+    <window.OneTeam />
+    </React.Fragment>
   );
 };
