@@ -27,17 +27,7 @@ window.App = function App() {
           <window.Actions />
         </section>
 
-        <div
-          className="pointer-events-none absolute right-[48px] top-[95px] z-10 w-[610px] select-none max-[900px]:hidden"
-          aria-hidden="true"
-        >
-          <img
-            src="./public/assets/Group 33 (1).png"
-            alt=""
-            className="block h-auto w-full"
-            fetchPriority="high"
-          />
-        </div>
+        <window.ArtConstellation />
       </div>
     </main>
   );
