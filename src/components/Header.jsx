@@ -1,6 +1,6 @@
 window.Header = function Header() {
   return (
-    <header className="absolute left-[60px] top-[40px] z-30 flex w-[346px] items-center rounded-[11px] bg-white px-[13px] py-[11px] shadow-[0_1px_3px_rgba(0,0,0,0.05)] max-[900px]:relative max-[900px]:left-auto max-[900px]:top-auto max-[900px]:w-[min(346px,100%)]">
+    <header data-hero-header style={{ opacity: 0 }} className="absolute left-[60px] top-[40px] z-30 flex w-[346px] items-center rounded-[11px] bg-white px-[13px] py-[11px] shadow-[0_1px_3px_rgba(0,0,0,0.05)] max-[900px]:relative max-[900px]:left-auto max-[900px]:top-auto max-[900px]:w-[min(346px,100%)]">
       <a
         href="#"
         className="mr-auto flex items-center rounded-[4px] outline-none focus-visible:ring-2 focus-visible:ring-black/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white"

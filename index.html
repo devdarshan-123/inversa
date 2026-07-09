@@ -83,6 +83,19 @@
         font-family: Manrope, Inter, Arial, sans-serif !important;
       }
 
+      /* Title lines start hidden below their masks; the intro animation
+         (App.jsx) slides them up into view. */
+      [data-hero-line] {
+        transform: translateY(120%);
+      }
+
+      /* Keep everything hidden until React has mounted, scaled the stage and
+         armed the intro animation — prevents a flash of the un-scaled / fully
+         visible hero on refresh. Revealed from App.jsx; no-JS reveal below. */
+      #root {
+        opacity: 0;
+      }
+
       body {
         min-height: 100vh;
       }
@@ -289,6 +302,7 @@
     </style>
   </head>
   <body>
+    <noscript><style>#root { opacity: 1; }</style></noscript>
     <div id="root">
       <main class="fallback-page">
         <div id="stage">
